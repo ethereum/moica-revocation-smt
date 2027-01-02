@@ -4,6 +4,7 @@ package crl
 
 import (
 	"math/big"
+	"strings"
 	"testing"
 	"time"
 
@@ -37,7 +38,7 @@ func testCRLIntegration(t *testing.T, name, url string, minSerials int) {
 
 	// Step 2: Parse CRL
 	parseStart := time.Now()
-	parsed, err := ParseDER(derBytes)
+	parsed, err := ParseDER(derBytes, strings.ToLower(name))
 	if err != nil {
 		t.Fatalf("[%s] ParseDER failed: %v", name, err)
 	}

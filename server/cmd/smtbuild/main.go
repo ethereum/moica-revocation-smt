@@ -68,7 +68,7 @@ func main() {
 		}
 		log.Printf("[%s] Fetched %d bytes", iss.ID, len(derBytes))
 
-		parsed, err := crl.ParseDER(derBytes)
+		parsed, err := crl.ParseDER(derBytes, iss.ID)
 		if err != nil {
 			log.Printf("[%s] Skipping: parse error: %v", iss.ID, err)
 			continue
