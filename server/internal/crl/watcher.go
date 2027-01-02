@@ -77,7 +77,7 @@ func (w *Watcher) fetchAndRebuild(issuer IssuerConfig) error {
 		return err
 	}
 
-	parsed, err := ParseDER(derBytes)
+	parsed, err := ParseDER(derBytes, issuer.ID)
 	if err != nil {
 		return err
 	}

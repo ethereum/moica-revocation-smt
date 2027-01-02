@@ -13,7 +13,7 @@ func TestParseDER(t *testing.T) {
 		t.Skipf("CRL fixture not found at %s, skipping: %v", fixturePath, err)
 	}
 
-	parsed, err := ParseDER(data)
+	parsed, err := ParseDER(data, "g3")
 	if err != nil {
 		t.Fatal("ParseDER:", err)
 	}

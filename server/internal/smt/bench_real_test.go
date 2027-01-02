@@ -20,6 +20,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"testing"
@@ -92,7 +93,7 @@ func loadSerials(tb testing.TB, id datasetID) []*big.Int {
 			entry.serialsErr = fmt.Errorf("read %s: %w", path, err)
 			return
 		}
-		parsed, err := crl.ParseDER(raw)
+		parsed, err := crl.ParseDER(raw, strings.TrimSuffix(derFilename(id), ".crl.der"))
 		if err != nil {
 			entry.serialsErr = fmt.Errorf("parse %s: %w", path, err)
 			return
